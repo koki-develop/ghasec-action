@@ -19,7 +19,7 @@ GitHub Actions composite action that installs and runs [ghasec](https://github.c
 
 ## CI
 
-CI runs on push to `main` and on PRs. It tests the action itself (`uses: ./`) across ubuntu, macos, and windows with three jobs: offline mode, online mode, and extra-args (custom format flags).
+CI runs on push to `main` and on PRs. It tests the action itself (`uses: $/`) across ubuntu, macos, and windows with three jobs: offline mode, online mode, and extra-args (custom format flags).
 
 ## Release
 
