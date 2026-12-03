@@ -8,14 +8,15 @@ GitHub Actions composite action that installs and runs [ghasec](https://github.c
 
 ## Architecture
 
-- **`action.yml`** — The composite action definition. Uses [setup-ghasec](https://github.com/koki-develop/setup-ghasec) to install the binary, then runs `ghasec` with the configured inputs.
-- Action inputs: `version` (ghasec version), `token` (GitHub token), `online` (enable network-dependent rules), `args` (extra CLI args).
-- Output format is hardcoded to `--format github-actions` so results appear as PR annotations.
+- **`action.yml`** — The composite action definition. Uses [setup-ghasec](https://github.com/koki-develop/setup-ghasec) to install the binary, installs ShellCheck with [setup-shellcheck](https://github.com/koki-develop/setup-shellcheck) when `install-shellcheck` is `true` so ghasec's `shellcheck` rule can run, then runs `ghasec` with the configured inputs.
+- Action inputs: `version` (ghasec version), `github-token` (GitHub token used by both setup steps and by `ghasec`), `online` (enable network-dependent rules), `install-shellcheck` (install ShellCheck, defaults to `true`), `args` (extra CLI args).
+- Output format defaults to `--format github-actions` so results appear as PR annotations. A `--format` in `args` overrides it, because `args` is appended after it.
 
 ## Related Repositories
 
 - **ghasec** (the CLI tool): https://github.com/koki-develop/ghasec
 - **setup-ghasec** (installer action): https://github.com/koki-develop/setup-ghasec
+- **setup-shellcheck** (installer action): https://github.com/koki-develop/setup-shellcheck
 
 ## CI
 
